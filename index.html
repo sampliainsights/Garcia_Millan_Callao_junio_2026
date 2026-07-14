@@ -2891,7 +2891,70 @@
               </div>
             </div>
           </div>
+          <!-- Botellas degustadas por día · tabla -->
           <div class="row-gap">
+            <div class="card">
+              <div class="card-inner">
+                <div class="card-header">
+                  <div class="card-label">Degustaciones</div>
+                  <h3 class="card-question">Degustaciones y venta de botellas</h3>
+                </div>
+                <div style="overflow-x:auto;margin-top:8px;">
+                  <table style="width:100%;border-collapse:collapse;font-size:12.5px;color:var(--txt-1);min-width:520px;font-variant-numeric:tabular-nums;">
+                    <thead>
+                      <tr>
+                        <th colspan="2" style="border:1px solid var(--border);background:var(--bg-card);"></th>
+                        <th colspan="3" style="border:1px solid var(--border);padding:7px 10px;text-align:center;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);background:var(--blue-bg);">Botellas</th>
+                      </tr>
+                      <tr style="background:var(--bg-input);">
+                        <th style="border:1px solid var(--border);padding:9px 12px;text-align:left;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt-1);">Fecha</th>
+                        <th style="border:1px solid var(--border);padding:9px 12px;text-align:right;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt-1);">Degustaciones</th>
+                        <th style="border:1px solid var(--border);padding:9px 12px;text-align:right;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt-1);">Andaluz</th>
+                        <th style="border:1px solid var(--border);padding:9px 12px;text-align:right;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--txt-1);">De la huerta</th>
+                        <th style="border:1px solid var(--border);padding:9px 12px;text-align:right;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:var(--blue-bg);">Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td style="border:1px solid var(--border);padding:9px 12px;font-weight:600;">08/06/2026</td>
+                        <td style="border:1px solid var(--border);padding:9px 12px;text-align:right;">940</td>
+                        <td style="border:1px solid var(--border);padding:9px 12px;text-align:right;">27</td>
+                        <td style="border:1px solid var(--border);padding:9px 12px;text-align:right;">30</td>
+                        <td style="border:1px solid var(--border);padding:9px 12px;text-align:right;font-weight:800;color:var(--blue);background:var(--blue-bg);">57</td>
+                      </tr>
+                      <tr style="background:var(--bg-input);">
+                        <td style="border:1px solid var(--border);padding:9px 12px;font-weight:600;">09/06/2026</td>
+                        <td style="border:1px solid var(--border);padding:9px 12px;text-align:right;">1.119</td>
+                        <td style="border:1px solid var(--border);padding:9px 12px;text-align:right;">38</td>
+                        <td style="border:1px solid var(--border);padding:9px 12px;text-align:right;">45</td>
+                        <td style="border:1px solid var(--border);padding:9px 12px;text-align:right;font-weight:800;color:var(--blue);background:var(--blue-bg);">83</td>
+                      </tr>
+                      <tr>
+                        <td style="border:1px solid var(--border);padding:9px 12px;font-weight:600;">10/06/2026</td>
+                        <td style="border:1px solid var(--border);padding:9px 12px;text-align:right;">1.705</td>
+                        <td style="border:1px solid var(--border);padding:9px 12px;text-align:right;">142</td>
+                        <td style="border:1px solid var(--border);padding:9px 12px;text-align:right;">5</td>
+                        <td style="border:1px solid var(--border);padding:9px 12px;text-align:right;font-weight:800;color:var(--blue);background:var(--blue-bg);">147</td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr style="background:var(--accent-100);color:#fff;">
+                        <td style="border:1px solid var(--accent-100);padding:9px 12px;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;">Total</td>
+                        <td style="border:1px solid var(--accent-100);padding:9px 12px;text-align:right;font-weight:800;">3.764</td>
+                        <td style="border:1px solid var(--accent-100);padding:9px 12px;text-align:right;font-weight:800;">207</td>
+                        <td style="border:1px solid var(--accent-100);padding:9px 12px;text-align:right;font-weight:800;">80</td>
+                        <td style="border:1px solid var(--accent-100);padding:9px 12px;text-align:right;font-weight:800;">287</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Variedades degustadas (mini-cards) · encima del rango de edad -->
+          <div id="varietyTop" class="row-gap"></div>
+          <!-- Rango de edad + Conocimiento previo, lado a lado -->
+          <div class="row-gap g2">
             <div>
               <div class="card">
                 <div class="card-inner">
@@ -2914,6 +2977,7 @@
                 </div>
               </div>
             </div>
+            <div id="conocPrevio"></div>
           </div>
         </div>
 
@@ -2982,19 +3046,10 @@
             <div class="card" style="min-width:0;">
               <div class="card-inner" style="display:flex;flex-direction:column;height:100%;">
                 <div class="card-header">
-                  <div class="card-label">Fotos</div>
-                  <h3 class="card-question">Fotos de la campaña</h3>
+                  <div class="card-label">Fotos y vídeo</div>
+                  <h3 class="card-question">Fotos y vídeo de la campaña</h3>
                 </div>
                 <div id="mediaPhotos" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px;"></div>
-              </div>
-            </div>
-            <div class="card" style="min-width:0;">
-              <div class="card-inner" style="display:flex;flex-direction:column;height:100%;">
-                <div class="card-header">
-                  <div class="card-label">Vídeo</div>
-                  <h3 class="card-question">Vídeo de la campaña</h3>
-                </div>
-                <div id="mediaVideos" style="display:flex;flex-direction:column;margin-top:8px;"></div>
               </div>
             </div>
           </div>
@@ -3066,13 +3121,24 @@
       {
         col: 'JRxv7V95HPxpQFtaVuTK', title: 'Variedades degustadas',
         sub: '¿Qué variedad de Gazpacho García Millán has degustado en la pop-up de Callao?',
-        type: 'hbar', section: 'conocimiento', multi: true, blueGradient: true, pairStart: true
+        type: 'minicards', section: 'demograficos', container: 'varietyTop', multi: true,
+        order: ['Receta andaluza', 'De la huerta', 'De fresón'],
+        aliases: {
+          'Receta andaluza': ['andaluza'],
+          'De la huerta': ['huerta'],
+          'De fresón': ['freson', 'fresa']
+        },
+        colorMap: {
+          'Receta andaluza': '#E0253F',
+          'De la huerta': '#0F1729',
+          'De fresón': '#375395'
+        }
       },
       {
         col: 'y0kicoxF8R5FbnqWoUQA', title: 'Conocimiento previo del producto',
         sub: 'Antes de obtener la muestra, ¿Conocías este producto que has probado con Samplia?',
-        type: 'hbar', section: 'conocimiento', blueGradient: true, pairEnd: true,
-        colorMap: { 'Sí los conocía': '#0F1729', 'Si los conocía': '#0F1729', 'Sí': '#0F1729', 'No los conocía': '#E0253F', 'No': '#E0253F' }
+        type: 'hbar', section: 'demograficos', container: 'conocPrevio', blueGradient: true,
+        barColorOverrides: { 'no lo': '#E0253F', 'no los': '#E0253F' }
       },
       {
         col: 'dMQIfesHsaeGDIgTiWmG', title: 'Nivel de conocimiento de la marca',
@@ -3148,7 +3214,8 @@
       {
         col: '9Iyddj1WgPTDlaDy50L4', title: 'Razones para dudar o no comprar',
         sub: '¿Cuál(es) razones te harían dudar o no comprar el Gazpacho García Millán que has probado?',
-        type: 'hbar', section: 'intencion', multi: true, redGradient: true
+        type: 'hbar', section: 'intencion', multi: true, redGradient: true,
+        barPx: 48, minH: 220, maxH: 620
       },
       {
         col: 'XUpvDMw0TyPmXUcL1E3V', title: '¿Lo recomendarías?',
@@ -3467,9 +3534,9 @@
     }
 
     // ── MINI CARDS (category breakdown as KPI-style cards) ──
-    function renderMiniCards(container, arr, q) {
+    function renderMiniCards(container, arr, q, totalOverride) {
       const counts = countSingle(arr);
-      const total = arr.length;
+      const total = (totalOverride != null) ? totalOverride : arr.length;
       if (!total) { container.innerHTML = '<div class="no-data">Sin datos disponibles</div>'; return; }
       const order = (q.order && q.order.length) ? q.order : Object.keys(counts);
       const cm = q.colorMap || {};
@@ -3481,7 +3548,7 @@
       };
       const cards = order.map(name => {
         const aliases = (q.aliases && q.aliases[name]) || [];
-        const key = Object.keys(counts).find(k => norm(k) === norm(name) || aliases.some(a => norm(a) === norm(k)));
+        const key = Object.keys(counts).find(k => norm(k) === norm(name) || aliases.some(a => norm(a) === norm(k) || norm(k).includes(norm(a))));
         const count = key ? counts[key] : 0;
         const p = pct(count, total);
         const color = cm[name] || (key && cm[key]) || '#375395';
@@ -4106,6 +4173,8 @@
         intencion: document.getElementById('dynChartsIntencion'),
       };
       Object.values(sectionContainers).forEach(c => { if (c) c.innerHTML = ''; });
+      // Clear any custom per-question containers (questions placed outside their section flow)
+      QUESTIONS.forEach(q => { if (q && q.container) { const c = document.getElementById(q.container); if (c) c.innerHTML = ''; } });
       let pairRow = null;
       let pairContainer = null;
       function cardHTML(q, chartId) {
@@ -4148,6 +4217,12 @@
         const q = QUESTIONS[i]; if (!q) continue;
         if (q.hidden || q.skipDynamic) continue;
         const chartId = 'dynChart_' + i;
+        // Custom container: render the card directly into a specific element (outside section flow)
+        if (q.container) {
+          const cont = document.getElementById(q.container);
+          if (cont) cont.insertAdjacentHTML('beforeend', cardHTML(q, chartId));
+          continue;
+        }
         const targetContainer = sectionContainers[q.section] || sectionContainers.conocimiento;
         if (q.pairStart) {
           pairRow = document.createElement('div'); pairRow.className = 'row-gap pair-row';
@@ -4250,7 +4325,7 @@
           const total = q.multi ? rows.filter(r => (r[idx] || '').toString().trim()).length : arr.length;
           const el0 = document.getElementById(chartId);
           if (!entries.length) { if (el0) el0.parentElement.innerHTML = '<div class="no-data">Sin datos disponibles</div>'; return; }
-          const hpx = q.tallBars ? entries.length * 65 + 24 : Math.min(Math.max(entries.length * 32 + 20, 140), 420);
+          const hpx = q.tallBars ? entries.length * 65 + 24 : Math.min(Math.max(entries.length * (q.barPx || 32) + 20, q.minH || 140), q.maxH || 420);
           const canvas = document.getElementById(chartId);
           if (canvas) canvas.parentElement.style.height = hpx + 'px';
           const labels = entries.map(e => e[0]);
@@ -4294,9 +4369,10 @@
             }
           }
         } else if (q.type === 'minicards') {
-          const arr = getColData(rows, idx);
+          const arr = q.multi ? getColDataMulti(rows, idx) : getColData(rows, idx);
           const el = document.getElementById(chartId); if (!el) return;
-          renderMiniCards(el, arr, q);
+          const totalOverride = q.multi ? rows.filter(r => (r[idx] || '').toString().trim()).length : null;
+          renderMiniCards(el, arr, q, totalOverride);
         } else if (q.type === 'doughnut') {
           const arr = getColData(rows, idx);
           const counts = countSingle(arr); const entries = sortedEntries(counts, 14);
@@ -4524,28 +4600,30 @@
       const conoceEl = document.getElementById('kpiConocimiento');
       if (conoceEl) conoceEl.textContent = cArr.length ? cPct + '%' : '—';
 
-      // ─ Valoración general: % impresión positiva en 3VjfMTQFpA2y89CEbWUT (benchmark 65%)
+      // ─ Valoración general: puntuación media (1-10) de 3VjfMTQFpA2y89CEbWUT ("¿Cuál es tu impresión general del sabor?")
       const vIdx = getIdx('3VjfMTQFpA2y89CEbWUT');
-      const vArr = getColData(rows, vIdx);
-      const vPos = vArr.filter(v => { const l = norm(v); return l.includes('muy bueno') || l.includes('bueno') || l.includes('me ha gustado') || l.includes('excelente') || l.includes('positiv'); }).length;
-      const vPct = vArr.length ? pct(vPos, vArr.length) : 0;
-      document.getElementById('kpiValoracionGral').textContent = vArr.length ? vPct + '%' : '—';
-      document.getElementById('kpiValoracionGralBench').innerHTML = vArr.length ? benchTagPct(vPct, BENCH_VALORACION) : '';
+      const vVals = getColData(rows, vIdx).map(v => parseInt(v)).filter(v => !isNaN(v) && v >= 1 && v <= 10);
+      const vAvg = vVals.length ? vVals.reduce((a, b) => a + b, 0) / vVals.length : 0;
+      document.getElementById('kpiValoracionGral').textContent = vVals.length ? vAvg.toFixed(1) : '—';
+      document.getElementById('kpiValoracionGralBench').innerHTML = vVals.length ? benchTag(vAvg, BENCH_SCORE) : '';
 
-      // ─ Comprarían: %% de "Compradores Potenciales" en nmJa0OEEFFHfkEe6exnH (benchmark 65%)
-      const iIdx = getIdx('nmJa0OEEFFHfkEe6exnH');
+      // ─ Comprarían: %% de "Compradores Potenciales" en 9UsDnsYMgXsx1cQXja9R (benchmark 65%)
+      const iIdx = getIdx('9UsDnsYMgXsx1cQXja9R');
       const iArr = getColData(rows, iIdx);
       const compradores = iArr.filter(v => { const l = norm(v); return l.includes('compradores potenciales') || l.includes('comprador potencial'); }).length;
       const iPct = iArr.length ? pct(compradores, iArr.length) : 0;
       document.getElementById('kpiIntencion').textContent = iArr.length ? iPct + '%' : '—';
       document.getElementById('kpiIntencionBench').innerHTML = iArr.length ? benchTagPct(iPct, BENCH_INTENCION) : '';
 
-      // ─ NPS · Recomendación: media de U8wjxj0ZhmBAHjpXKbcV (benchmark 8.6)
-      const nIdx = getIdx('U8wjxj0ZhmBAHjpXKbcV');
-      const nArr = getColData(rows, nIdx).map(v => parseFloat((v || '').toString().replace(',', '.'))).filter(v => !isNaN(v) && v >= 0 && v <= 10);
-      const nAvg = nArr.length ? nArr.reduce((a, b) => a + b, 0) / nArr.length : 0;
-      document.getElementById('kpiValoracion').textContent = nArr.length ? nAvg.toFixed(1) : '—';
-      document.getElementById('kpiValoracionBench').innerHTML = nArr.length ? benchTag(nAvg, BENCH_NPS) : '';
+      // ─ NPS · Recomendación: score NPS (%promotores − %detractores) de XUpvDMw0TyPmXUcL1E3V (benchmark 22)
+      const nIdx = getIdx('XUpvDMw0TyPmXUcL1E3V');
+      const nVals = getColData(rows, nIdx).map(v => parseFloat((v || '').toString().replace(',', '.'))).filter(v => !isNaN(v) && v >= 1 && v <= 10);
+      const nTotal = nVals.length;
+      const nProm = nVals.filter(v => v >= 9).length;
+      const nDet = nVals.filter(v => v < 7).length;
+      const nps = nTotal ? (pct(nProm, nTotal) - pct(nDet, nTotal)) : 0;
+      document.getElementById('kpiValoracion').textContent = nTotal ? String(nps) : '—';
+      document.getElementById('kpiValoracionBench').innerHTML = nTotal ? benchTag(nps, 22) : '';
     }
 
     // ── RENDER LOCATION DISTRIBUTION (sidebar pdist) ──
@@ -4590,7 +4668,7 @@
       }
 
       // 2. Intención de compra vs benchmark 65%
-      const iIdx = getIdx('nmJa0OEEFFHfkEe6exnH');
+      const iIdx = getIdx('9UsDnsYMgXsx1cQXja9R');
       const iArr = getColData(rows, iIdx);
       const compradores = iArr.filter(v => { const l = norm(v); return l.includes('compradores potenciales') || l.includes('comprador potencial'); }).length;
       const iPct = iArr.length ? pct(compradores, iArr.length) : 0;
@@ -4905,7 +4983,17 @@
       finally { btn.innerHTML = orig; btn.disabled = false; }
     });
 
-    // ── MEDIA (Google Drive photos + YouTube videos) ──
+    // ── MEDIA (local photos + Google Drive photos + YouTube videos) ──
+    // Local campaign photos located next to this file (pop-up de Callao)
+    const LOCAL_PHOTOS = [
+      '089c5b2d-c033-4579-bc32-a9533ac4af24.jfif',
+      '2eaba347-7e4b-4b38-af72-4abefbb1921b.jfif',
+      '4a015f99-5ff9-4e0a-952f-13e670e5c9ba.jfif',
+      '7b25b5e6-0688-4ab4-8226-a1332e322e2c.jfif',
+      '91e7137b-f2ad-47f4-85b4-1505cfcfc010.jfif',
+      'cdd15956-d020-4a05-b437-5c039af7a586.jfif',
+      'ef72ecb6-6147-4f57-8816-89f6441b0b4f.jfif',
+    ];
     const MEDIA_PHOTOS = [
       '1zHwNtzrYVjJNlsboxL89h28IKrrnXIo8',
       '1qLrOCHQ-esraFAnEy38QbojuFlON3ZF6',
@@ -4917,49 +5005,56 @@
       '1NyEq7widhWhH7K-x8r8mjnfjbFk7cJ8D',
       '1rimsZl-rEUF0WnqDbROX2ZGHCDlO5Ps3',
       '1ay9EiRnHFKOUUgbIHXE3pWf8_p6lI4k3',
-    ].slice(0, 8); // Show only the first 8 photos in the media section
+    ].slice(0, 8); // Show only the first 8 Drive photos in the media section
     const MEDIA_VIDEOS = [
-      { id: 'f_gum2jcHVg', title: 'Vídeo de la campaña Gazpacho García Millán' },
+      { id: 'Sip8r-joxQc', title: 'Vídeo de la campaña Gazpacho García Millán · pop-up de Callao' },
+      // { id: 'f_gum2jcHVg', title: 'Vídeo de la campaña Gazpacho García Millán' }, // hidden (Staedtler leftover)
     ];
 
     const driveThumb = (id, w) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
 
-    // Lightbox sources (full-size Drive previews)
-    const LB_SRCS = MEDIA_PHOTOS.map(id => driveThumb(id, 1920));
+    // Unified photo list: local files first, then Drive photos
+    const PHOTOS = [
+      ...LOCAL_PHOTOS.map(f => ({ local: f })),
+      ...MEDIA_PHOTOS.map(id => ({ id })),
+    ].slice(0, 6); // Show only the first 6 images, hide the rest
+    const photoThumbSrc = p => p.local ? p.local : driveThumb(p.id, 1000);
+    const photoFullSrc = p => p.local ? p.local : driveThumb(p.id, 1920);
+
+    // Lightbox sources (full-size previews)
+    const LB_SRCS = PHOTOS.map(photoFullSrc);
     let lbIdx = 0;
 
     function buildMedia() {
       const ph = document.getElementById('mediaPhotos');
       if (ph) {
-        ph.innerHTML = MEDIA_PHOTOS.map((id, i) => `
+        const photoTiles = PHOTOS.map((p, i) => `
           <div class="photo-thumb" onclick="openLightbox(${i})">
-            <img src="${driveThumb(id, 1000)}" alt="Foto ${i + 1}" loading="lazy" referrerpolicy="no-referrer">
+            <img src="${photoThumbSrc(p)}" alt="Foto ${i + 1}" loading="lazy" referrerpolicy="no-referrer">
             <div class="photo-zoom-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
               </svg>
             </div>
           </div>`).join('');
-      }
-      const vid = document.getElementById('mediaVideos');
-      if (vid) {
-        vid.innerHTML = MEDIA_VIDEOS.length ? MEDIA_VIDEOS.map((v, i) => `
-          <div class="video-item">
-            <a class="video-thumb" href="https://youtu.be/${v.id}" target="_blank" rel="noopener" aria-label="${v.title}">
-              <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy">
-              <div class="video-play-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M8 5v14l11-7z"/>
-                </svg>
-              </div>
-            </a>
-          </div>`).join('') : `
-          <div class="video-thumb" style="position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0F1729,#375395);min-height:180px;border-radius:var(--r-md);">
-            <div class="video-play-icon" style="opacity:.85;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        // Drop the video into the leftover cells of the photo grid (the white space)
+        const COLS = 4;
+        const v = MEDIA_VIDEOS[0];
+        let videoTile = '';
+        if (v) {
+          const emptyCols = (COLS - (PHOTOS.length % COLS)) % COLS;
+          const vspan = emptyCols || COLS;
+          videoTile = `
+          <a class="video-thumb" href="https://youtu.be/${v.id}" target="_blank" rel="noopener" aria-label="${v.title}" style="grid-column:span ${vspan};aspect-ratio:auto;border-radius:var(--r-sm);min-width:0;min-height:0;">
+            <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy" style="position:absolute;inset:0;">
+            <div class="video-play-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
             </div>
-            <span style="position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:11px;font-weight:600;color:#fff;opacity:.9;">Vídeo de la campaña · próximamente</span>
-          </div>`;
+          </a>`;
+        }
+        ph.innerHTML = photoTiles + videoTile;
       }
     }
 
