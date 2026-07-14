@@ -2818,7 +2818,7 @@
               </div>
               <div class="kpi-label">Conocimiento previo</div>
               <div class="kpi-value" style="color:var(--accent-100);" id="kpiConocimiento">—</div>
-              <div class="kpi-sub">no conocía el producto</div>
+              <div class="kpi-sub">Conocían la marca</div>
             </div>
             <div class="kpi-card">
               <div class="kpi-icon" style="background:var(--blue-bg);color:var(--blue);">
@@ -2899,7 +2899,7 @@
                   <div class="card-label">Degustaciones</div>
                   <h3 class="card-question">Degustaciones y venta de botellas</h3>
                 </div>
-                <div style="overflow-x:auto;margin-top:8px;">
+                <div style="overflow-x:auto;margin-top:8px;border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;">
                   <table style="width:100%;border-collapse:collapse;font-size:12.5px;color:var(--txt-1);min-width:520px;font-variant-numeric:tabular-nums;">
                     <thead>
                       <tr>
@@ -3122,16 +3122,15 @@
         col: 'JRxv7V95HPxpQFtaVuTK', title: 'Variedades degustadas',
         sub: '¿Qué variedad de Gazpacho García Millán has degustado en la pop-up de Callao?',
         type: 'minicards', section: 'demograficos', container: 'varietyTop', multi: true,
-        order: ['Receta andaluza', 'De la huerta', 'De fresón'],
+        order: ['Receta andaluza', 'De la huerta'],
+        excludeValues: ['freson', 'fresa'],
         aliases: {
           'Receta andaluza': ['andaluza'],
-          'De la huerta': ['huerta'],
-          'De fresón': ['freson', 'fresa']
+          'De la huerta': ['huerta']
         },
         colorMap: {
           'Receta andaluza': '#E0253F',
-          'De la huerta': '#0F1729',
-          'De fresón': '#375395'
+          'De la huerta': '#0F1729'
         }
       },
       {
@@ -3174,7 +3173,8 @@
       {
         col: 'f1MMqNtFReAV2RXC1ekY', title: 'Sabor evaluado',
         sub: 'Si en la degustación probaste más de un sabor de Gazpacho García Millán, elije SÓLO uno de ellos para tu evaluación',
-        type: 'hbar', section: 'valoracion', blueGradient: true, pairStart: true
+        type: 'hbar', section: 'valoracion', blueGradient: true, pairStart: true,
+        excludeValues: ['freson', 'fresa']
       },
       {
         col: 'U0RynrFl0yqylfeAdzBf', title: 'Atributos destacados de la receta',
@@ -3187,10 +3187,10 @@
         type: 'flow', section: 'valoracion',
         colLeft: 'f1MMqNtFReAV2RXC1ekY', colRight: 'U0RynrFl0yqylfeAdzBf',
         headLeft: 'Sabor evaluado', headRight: 'Atributo destacado',
+        excludeLeft: ['Gazpacho García Millán de fresón'],
         leftColorMap: {
           'Gazpacho García Millán receta andaluza': '#E0253F',
-          'Gazpacho García Millán de la huerta': '#0F1729',
-          'Gazpacho García Millán de fresón': '#375395'
+          'Gazpacho García Millán de la huerta': '#0F1729'
         }
       },
       {
@@ -3241,6 +3241,12 @@
     function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
     function pct(n, t) { return t > 0 ? Math.round(n / t * 100) : 0; }
     function norm(s) { return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
+    // Remove values matching any q.excludeValues (normalized substring) so a category is hidden and percentages recompute without it.
+    function stripExcluded(arr, q) {
+      const ex = (q && q.excludeValues) ? q.excludeValues.map(norm).filter(Boolean) : null;
+      if (!ex || !ex.length) return arr;
+      return arr.filter(v => { const l = norm(v); return !ex.some(e => l.includes(e)); });
+    }
     function getColData(rows, idx) { const out = []; if (idx < 0) return out; rows.forEach(r => { const v = (r[idx] || '').toString().trim(); if (v) out.push(v); }); return out; }
     function getColDataMulti(rows, idx) {
       const out = []; if (idx < 0) return out;
@@ -4317,6 +4323,7 @@
           setTimeout(function() { switchScoreChart(chartId, 0); }, 50);
         } else if (q.type === 'hbar') {
           let arr = q.multi ? getColDataMulti(rows, idx) : getColData(rows, idx);
+          arr = stripExcluded(arr, q);
           if (q.col === 'iMKHmQYreecaiwID5Inm') {
             arr = arr.map(s => s.replace(/\s*\([^)]*\)/g, '').trim());
           }
@@ -4369,7 +4376,7 @@
             }
           }
         } else if (q.type === 'minicards') {
-          const arr = q.multi ? getColDataMulti(rows, idx) : getColData(rows, idx);
+          const arr = stripExcluded(q.multi ? getColDataMulti(rows, idx) : getColData(rows, idx), q);
           const el = document.getElementById(chartId); if (!el) return;
           const totalOverride = q.multi ? rows.filter(r => (r[idx] || '').toString().trim()).length : null;
           renderMiniCards(el, arr, q, totalOverride);
@@ -4592,11 +4599,13 @@
       document.getElementById('kpiTotal').textContent = total.toLocaleString('es-ES');
       document.getElementById('footerInfo').textContent = `Total encuestados: ${total.toLocaleString('es-ES')} · Gazpacho García Millán · Samplia X Gran Vía, Madrid · Del 08 al 10 de junio de 2026`;
 
-      // ─ Conocimiento previo: %% "No los conocía" en y0kicoxF8R5FbnqWoUQA
+      // ─ Conocimiento previo: %% que conocían la marca en y0kicoxF8R5FbnqWoUQA
+      // = "Los había comprado alguna vez" + "Soy comprador habitual" + "Los conocía, pero no los había probado"
       const cIdx = getIdx('y0kicoxF8R5FbnqWoUQA');
       const cArr = getColData(rows, cIdx);
-      const noConocia = cArr.filter(v => { const l = norm(v); return l.includes('no los conocia') || l.includes('no lo conocia') || (l.startsWith('no') && l.includes('conoci')); }).length;
-      const cPct = cArr.length ? pct(noConocia, cArr.length) : 0;
+      const conociaOpts = ['comprado alguna vez', 'comprador habitual', 'los conocia, pero no los habia probado'];
+      const siConocia = cArr.filter(v => { const l = norm(v); return conociaOpts.some(o => l.includes(norm(o))); }).length;
+      const cPct = cArr.length ? pct(siConocia, cArr.length) : 0;
       const conoceEl = document.getElementById('kpiConocimiento');
       if (conoceEl) conoceEl.textContent = cArr.length ? cPct + '%' : '—';
 
@@ -4756,7 +4765,7 @@
       const sel = document.getElementById('fFlavor'); if (!sel) return;
       const idx = COL[FLAVOR_COL] !== undefined ? COL[FLAVOR_COL] : -1; if (idx < 0) return;
       const counts = {};
-      allRows.forEach(r => { const v = (r[idx] || '').toString().trim(); if (v) counts[v] = (counts[v] || 0) + 1; });
+      allRows.forEach(r => { const v = (r[idx] || '').toString().trim(); if (v && !norm(v).includes('freson')) counts[v] = (counts[v] || 0) + 1; });
       const flavors = Object.entries(counts).sort((a, b) => b[1] - a[1]).map(e => e[0]);
       const prev = sel.value;
       sel.innerHTML = '<option value="">Todos</option>' + flavors.map(f => `<option value="${f.replace(/"/g, '&quot;')}">${flavorShort(f)}</option>`).join('');
